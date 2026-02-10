@@ -1,0 +1,16 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5002
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [10/Feb/2026 12:55:40] "[33mGET /get-session/test HTTP/1.1[0m" 404 -
+127.0.0.1 - - [10/Feb/2026 12:55:43] "[35m[1mPOST /start-session/caller_42 HTTP/1.1[0m" 201 -
+127.0.0.1 - - [10/Feb/2026 12:55:43] "GET /get-session/caller_42 HTTP/1.1" 200 -
+127.0.0.1 - - [10/Feb/2026 12:55:43] "PUT /update-session/caller_42/collect_info HTTP/1.1" 200 -
+127.0.0.1 - - [10/Feb/2026 12:55:43] "GET /get-session/caller_42 HTTP/1.1" 200 -
+127.0.0.1 - - [10/Feb/2026 12:55:43] "PUT /update-session/caller_42/goodbye HTTP/1.1" 200 -
+127.0.0.1 - - [10/Feb/2026 12:55:43] "[33mGET /get-session/nobody HTTP/1.1[0m" 404 -
+127.0.0.1 - - [10/Feb/2026 13:01:10] "[35m[1mPOST /start-session/caller_42 HTTP/1.1[0m" 201 -
+127.0.0.1 - - [10/Feb/2026 13:01:21] "GET /get-session/caller_42 HTTP/1.1" 200 -
+127.0.0.1 - - [10/Feb/2026 13:01:31] "PUT /update-session/caller_42/collect_info HTTP/1.1" 200 -
+127.0.0.1 - - [10/Feb/2026 13:01:42] "GET /get-session/caller_42 HTTP/1.1" 200 -

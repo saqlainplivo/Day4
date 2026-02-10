@@ -1,0 +1,34 @@
+/Users/saqlain.p/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+ * Serving Flask app 'app'
+ * Debug mode: off
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5003
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:31] "GET /call-history/test HTTP/1.1" 200 -
+INFO:app:Incoming call: +14155550100 -> +18005550199 (UUID: test-call-uuid-001)
+ERROR:app:DB error logging call: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "call_logs_call_uuid_key"
+DETAIL:  Key (call_uuid)=(test-call-uuid-001) already exists.
+
+[SQL: INSERT INTO call_logs (call_uuid, caller_number, called_number, call_status, created_at, updated_at) VALUES (%(call_uuid)s, %(caller_number)s, %(called_number)s, %(call_status)s, %(created_at)s, %(updated_at)s) RETURNING call_logs.id]
+[parameters: {'call_uuid': 'test-call-uuid-001', 'caller_number': '+14155550100', 'called_number': '+18005550199', 'call_status': 'in_progress', 'created_at': datetime.datetime(2026, 2, 10, 7, 36, 35, 380015), 'updated_at': datetime.datetime(2026, 2, 10, 7, 36, 35, 380016)}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /answer HTTP/1.1" 200 -
+INFO:app:Input received: digit=1, UUID=test-call-uuid-001
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /handle-input HTTP/1.1" 200 -
+INFO:app:Incoming call: +14155550100 -> +18005550199 (UUID: test-call-uuid-002)
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /answer HTTP/1.1" 200 -
+INFO:app:Input received: digit=2, UUID=test-call-uuid-002
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /handle-input HTTP/1.1" 200 -
+INFO:app:Incoming call: +14155550100 -> +18005550199 (UUID: test-call-uuid-003)
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /answer HTTP/1.1" 200 -
+INFO:app:Input received: digit=3, UUID=test-call-uuid-003
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /handle-input HTTP/1.1" 200 -
+INFO:app:Incoming call: +14155550100 -> +18005550199 (UUID: test-call-uuid-004)
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /answer HTTP/1.1" 200 -
+INFO:app:Input received: digit=9, UUID=test-call-uuid-004
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "POST /handle-input HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:06:35] "GET /call-history/+14155550100 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:32:10] "GET /call-history/+18005550199 HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:32:10] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+INFO:werkzeug:127.0.0.1 - - [10/Feb/2026 13:32:46] "GET /call-history/+14155550100 HTTP/1.1" 200 -

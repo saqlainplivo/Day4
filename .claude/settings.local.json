@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(curl:*)",
+      "Bash(kill:*)",
+      "Bash(lsof:*)",
+      "Bash(pg_isready:*)",
+      "Bash(psql:*)",
+      "Bash(python3:*)",
+      "Bash(redis-cli ping:*)",
+      "Bash(redis-cli:*)"
+    ]
+  }
+}
